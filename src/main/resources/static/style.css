@@ -1,0 +1,108 @@
+/* General Body */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #eef2f7;
+    margin: 0;
+    padding: 0;
+}
+
+/* Dashboard container */
+.dashboard-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* Headings */
+h2 {
+    color: #333;
+    margin-bottom: 30px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    margin: 10px 5px;
+    padding: 12px 25px;
+    border-radius: 8px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.btn:hover { opacity: 0.85; }
+
+.btn-employee { background-color: #007bff; }
+.btn-hr { background-color: #28a745; }
+.btn-payroll { background-color: #ffc107; color: #333; }
+.btn-sales { background-color: #dc3545; }
+.btn-procurement { background-color: #6c757d; }
+.btn-logout { background-color: #343a40; }
+.btn-back { background-color: #6c757d; }
+
+.btn-add { background-color: #28a745; }
+.btn-edit { background-color: #ffc107; color: #333; }
+.btn-delete { background-color: #dc3545; }
+.btn-export { background-color: #28a745; }
+.btn-analytics { background-color: #17a2b8; }
+
+.employee-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 25px;
+}
+
+.employee-table th, .employee-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+.employee-table th {
+    background: #007bff;
+    color: white;
+}
+
+.employee-table tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+/* Forms */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input[type="text"], input[type="number"], input[type="date"], input[type="email"], textarea, select {
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+    outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+
+/* Footer */
+.button-group {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dashboard-container { padding: 20px; }
+    .employee-table, .employee-table th, .employee-table td { font-size: 0.9em; padding: 8px; }
+}

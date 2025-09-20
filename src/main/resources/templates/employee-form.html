@@ -1,0 +1,218 @@
+<!--<!DOCTYPE html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <title>Employee Form</title>-->
+<!--    <link rel="stylesheet" th:href="@{/css/style.css}">-->
+<!--    <style>-->
+<!--        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #eef2f7; margin: 0; padding: 0; }-->
+<!--        .dashboard-container { width: 95%; max-width: 600px; margin: 50px auto; background-color: #fff; padding: 30px 40px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }-->
+<!--        h2 { text-align: center; color: #333; margin-bottom: 25px; }-->
+<!--        form { display: flex; flex-direction: column; }-->
+<!--        input[type="text"], input[type="number"], input[type="email"], input[type="date"], textarea { padding: 12px 15px; margin: 10px 0; border-radius: 6px; border: 1px solid #ccc; font-size: 1em; }-->
+<!--        button[type="submit"] { background-color: #28a745; color: white; padding: 12px; border: none; border-radius: 8px; font-size: 1em; cursor: pointer; margin-top: 20px; transition: 0.3s; }-->
+<!--        button[type="submit"]:hover { opacity: 0.85; }-->
+<!--        .button-group { text-align: center; margin-top: 20px; }-->
+<!--        .btn-back, .btn-logout { display: inline-block; margin: 5px 10px; padding: 10px 20px; border-radius: 8px; font-size: 0.95em; text-decoration: none; color: white; transition: 0.3s; }-->
+<!--        .btn-back { background-color: #6c757d; }-->
+<!--        .btn-logout { background-color: #dc3545; }-->
+<!--        .btn-back:hover, .btn-logout:hover { opacity: 0.85; }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+<!--<div class="dashboard-container">-->
+<!--    <h2 th:text="${employee.id} != null ? 'Edit Employee' : 'Add Employee'"></h2>-->
+
+<!--    &lt;!&ndash; Only manager can save &ndash;&gt;-->
+<!--    <form th:if="${userRole == 'manager'}" th:action="@{/employees/edit/*{id}" th:object="${employee}" method="post">-->
+<!--        <input type="hidden" th:field="*{id}">-->
+<!--        <input type="text" th:field="*{name}" placeholder="Name" required>-->
+<!--        <input type="text" th:field="*{department}" placeholder="Department" required>-->
+<!--        <input type="number" th:field="*{salary}" placeholder="Salary" required>-->
+<!--        <input type="email" th:field="*{email}" placeholder="Email"><br>-->
+<!--        <input type="text" th:field="*{phone}" placeholder="Phone"><br>-->
+<!--        <textarea th:field="*{address}" placeholder="Address"></textarea><br>-->
+<!--        <input type="text" th:field="*{position}" placeholder="Position"><br>-->
+<!--        <input type="date" th:field="*{hireDate}" placeholder="Hire Date"><br>-->
+<!--        <label><input type="checkbox" th:field="*{hasLeft}"/> Has Left</label><br>-->
+<!--        <button type="submit">Save</button>-->
+<!--    </form>-->
+
+<!--    &lt;!&ndash; Footer buttons &ndash;&gt;-->
+<!--    <div class="button-group">-->
+<!--        <a th:href="@{/employees}" class="btn-back">Employee List</a>-->
+<!--        <a th:href="@{/dashboard}" class="btn-back">Dashboard</a>-->
+<!--        <a th:href="@{/logout}" class="btn-logout">Logout</a>-->
+<!--    </div>-->
+<!--</div>-->
+<!--</body>-->
+<!--</html>-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Form</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        .form-container {
+            width: 95%;
+            max-width: 600px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        form div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #34495e;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        input[type="date"],
+        textarea {
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        button[type="submit"] {
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #2980b9;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-back, .btn-logout {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-back { background: #6c757d; }
+        .btn-back:hover { background: #545b62; }
+
+        .btn-logout { background: #e74c3c; }
+        .btn-logout:hover { background: #c0392b; }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .form-container { padding: 20px; }
+            button[type="submit"], .btn-back, .btn-logout { width: 100%; text-align: center; }
+        }
+    </style>
+
+</head>
+<body>
+<div class="form-container">
+    <!-- Title: Add or Edit -->
+    <h2 th:text="${employee.id} != null ? 'Edit Employee' : 'Add Employee'"></h2>
+
+    <!-- Only manager can save -->
+    <form  th:action="@{/employees/save}" th:object="${employee}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <label for="name">Name</label>
+        <input type="text" id="name" th:field="*{name}" placeholder="Enter employee name" required>
+
+        <label for="department">Department</label>
+        <input type="text" id="department" th:field="*{department}" placeholder="Enter department" required>
+
+        <label for="salary">Salary</label>
+        <input type="number" id="salary" th:field="*{salary}" placeholder="Enter salary" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" th:field="*{email}" placeholder="Enter email">
+
+        <label for="phone">Phone</label>
+        <input type="text" id="phone" th:field="*{phone}" placeholder="Enter phone number">
+
+        <label for="address">Address</label>
+        <textarea id="address" th:field="*{address}" placeholder="Enter address"></textarea>
+
+        <label for="position">Position</label>
+        <input type="text" id="position" th:field="*{position}" placeholder="Enter position">
+
+        <label for="hireDate">Hire Date</label>
+        <input type="date" id="hireDate" th:field="*{hireDate}" >
+
+        <label for="hasLeft">
+            <input type="checkbox" id="hasLeft" th:field="*{hasLeft}"/> Has Left
+        </label>
+
+        <button type="submit">Save</button>
+    </form>
+
+    <!-- Footer buttons -->
+    <div class="button-group">
+        <a th:href="@{/employees}" class="btn-back">Employee List</a>
+        <a th:href="@{/dashboard}" class="btn-back">Dashboard</a>
+        <a th:href="@{/logout}" class="btn-logout">Logout</a>
+    </div>
+</div>
+</body>
+</html>

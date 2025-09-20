@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Employee List</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f7;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar{
+            display:flex;
+            justify-content: space-evenly;
+            margin-bottom: 10px;
+        }
+        .dashboard-container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        h2 { text-align: center; color: #333; margin-bottom: 25px; }
+
+        /* Buttons */
+        .btn-add, .btn-export, .btn-analytics,
+        .btn-search, .btn-reset,
+        .btn-edit, .btn-delete {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            color: white;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        select {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            background-color: white;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s all;
+        }
+
+        select:focus {
+            border-color: #3498db; /* highlight on focus */
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+        }
+
+        .search {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center; /* center horizontally */
+            flex-wrap: wrap;         /* responsive wrapping on small screens */
+        }
+
+        .btn-add, .btn-export { background: #28a745; }
+        .btn-add:hover, .btn-export:hover { background: #218838; }
+
+        .btn-analytics { background: #17a2b8; }
+        .btn-analytics:hover { background: #117a8b; }
+
+        .btn-search { background: #007bff; }
+        .btn-search:hover { background: #0056b3; }
+
+        .btn-reset { background: #6c757d; }
+        .btn-reset:hover { background: #545b62; }
+
+        .btn-edit { background: #ffc107; color: #212529; }
+        .btn-edit:hover { background: #e0a800; }
+
+        .btn-delete { background: #dc3545; }
+        .btn-delete:hover { background: #bd2130; }
+
+        /* Table */
+        .employee-table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
+        .employee-table th, .employee-table td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        .employee-table th { background:mediumpurple; color: white; }
+        .employee-table tr:nth-child(even) { background: #f9f9f9; }
+
+        /* Pagination */
+        .pagination { text-align: center; margin: 20px 0; }
+        .pagination a { margin: 0 8px; text-decoration: none; color: #007bff; font-weight: bold; }
+        .pagination span { font-weight: bold; color: #333; }
+
+        /* Footer */
+        .button-group { text-align: center; margin-top: 20px; }
+        .btn-back, .btn-logout {
+            display: inline-block; padding: 10px 20px; border-radius: 6px;
+            text-decoration: none; margin: 0 8px; font-weight: 500; color: white;
+        }
+        .btn-back { background: #6c757d; }
+        .btn-back:hover { background: #545b62; }
+        .btn-logout { background: #dc3545; }
+        .btn-logout:hover { background: #c82333; }
+        .search{
+            text-align:center;
+        }
+        .editing{
+            display: flex;
+            flex-direction: row;
+            gap:2px;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .employee-table, .employee-table th, .employee-table td { font-size: 0.9em; padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard-container">
+    <h2>Employee List</h2>
+
+    <!-- Only manager can add/export/analyze -->
+    <div th:if="${userRole == 'manager'}" class="navbar">
+        <a th:href="@{/employees/add}" class="btn-add">+ Add New Employee</a>
+        <a th:href="@{/employees/export}" class="btn-export">⬇ Export to Excel</a>
+        <a th:href="analysis.html" class="btn-analytics">📊 Show Analysis</a>
+    </div>
+
+    <!-- Search -->
+    <div class="search">
+    <form th:action="@{/employees}" method="get" style="margin-bottom: 20px;">
+        <input type="text" name="search" placeholder="Search by Name" th:value="${param.search}" style="padding: 8px; border-radius: 6px; border: 1px solid #ccc;">
+        <select name="department" class="btn">
+            <option value="">All Departments</option>
+            <option value="HR" th:selected="${param.department == 'HR'}">HR</option>
+            <option value="Finance" th:selected="${param.department == 'Finance'}">Finance</option>
+            <option value="Sales" th:selected="${param.department == 'Sales'}">Sales</option>
+            <option value="IT" th:selected="${param.department == 'IT'}">IT</option>
+        </select>
+        <button type="submit" class="btn-search">🔍 Search</button>
+        <a th:href="@{/employees}" class="btn-reset">⟲ Reset</a>
+    </form>
+    </div>
+    <!-- Employee Table -->
+    <table class="employee-table">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Salary</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Position</th>
+            <th>Hire Date</th>
+            <th>Has Left</th>
+            <th th:if="${userRole == 'manager'}">Actions</th>
+        </tr>
+        <tr th:each="emp : ${employees}">
+            <td th:text="${emp.id}"></td>
+            <td th:text="${emp.name}"></td>
+            <td th:text="${emp.department}"></td>
+            <td th:text="${emp.salary}"></td>
+            <td th:text="${emp.email}"></td>
+            <td th:text="${emp.phone}"></td>
+            <td th:text="${emp.position}"></td>
+            <td th:text="${emp.hireDate}"></td>
+            <td th:text="${emp.hasLeft} ? 'Yes' : 'No'"></td>
+            <td th:if="${userRole == 'manager'}" class="editing">
+                <a th:href="@{'/employees/edit/' + ${emp.id}}" class="btn-edit">✏ Edit</a>
+                <a th:href="@{'/employees/delete/' + ${emp.id}}" onclick="return confirm('Are you sure?')" class="btn-delete">🗑 Delete</a>
+            </td>
+        </tr>
+    </table>
+    <!-- Pagination -->
+    <div class="pagination">
+        <a th:if="${currentPage > 0}" th:href="@{/employees(page=${currentPage - 1}, size=10)}">Previous</a>
+        <span th:text="'Page ' + ${currentPage + 1} + ' of ' + ${totalPages}"></span>
+        <a th:if="${currentPage + 1 < totalPages}" th:href="@{/employees(page=${currentPage + 1}, size=10)}">Next</a>
+    </div>
+
+    <!-- Footer -->
+    <div class="button-group">
+        <a th:href="@{/dashboard}" class="btn-back">Dashboard</a>
+        <a th:href="@{/logout}" class="btn-logout">Logout</a>
+    </div>
+</div>
+</body>
+</html>

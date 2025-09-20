@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>HR Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f7;
+            margin: 0;
+            padding: 0;
+        }
+        .dashboard-container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        h2 { text-align: center; color: #333; margin-bottom: 25px; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 2.5em;
+            margin: 0 0 10px 0;
+        }
+
+        .stat-card p {
+            margin: 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .dept-stats {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .dept-stats h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .dept-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .dept-name {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .dept-count {
+            font-size: 1.5em;
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        .button-group {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary { background: linear-gradient(45deg, #007bff, #0056b3); }
+        .btn-primary:hover { background: linear-gradient(45deg, #0056b3, #004085); }
+
+        .btn-secondary { background: linear-gradient(45deg, #6c757d, #545b62); }
+        .btn-secondary:hover { background: linear-gradient(45deg, #545b62, #495057); }
+
+        .btn-danger { background: linear-gradient(45deg, #dc3545, #c82333); }
+        .btn-danger:hover { background: linear-gradient(45deg, #c82333, #bd2130); }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .dept-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard-container">
+    <h2>🏢 Human Resources Dashboard</h2>
+    
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3 th:text="${totalEmployees}">0</h3>
+            <p>Total Employees</p>
+        </div>
+        <div class="stat-card">
+            <h3 th:text="${activeEmployees}">0</h3>
+            <p>Active Employees</p>
+        </div>
+        <div class="stat-card">
+            <h3 th:text="${leftEmployees}">0</h3>
+            <p>Former Employees</p>
+        </div>
+    </div>
+
+    <!-- Department Statistics -->
+    <div class="dept-stats">
+        <h3>📊 Department Distribution</h3>
+        <div class="dept-grid">
+            <div th:each="dept : ${deptStats}" class="dept-item">
+                <div class="dept-name" th:text="${dept[0]}">Department</div>
+                <div class="dept-count" th:text="${dept[1]}">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="button-group">
+        <a th:href="@{/employees}" class="btn btn-primary">Manage Employees</a>
+        <a th:href="@{/hr/reports}" class="btn btn-secondary">View Reports</a>
+        <a th:href="@{/dashboard}" class="btn btn-secondary">Back to Dashboard</a>
+        <a th:href="@{/logout}" class="btn btn-danger">Logout</a>
+    </div>
+</div>
+</body>
+</html>

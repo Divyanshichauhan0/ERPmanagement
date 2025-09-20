@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Form</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        .form-container {
+            width: 95%;
+            max-width: 600px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        form div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #34495e;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        input[type="date"],
+        textarea {
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button[type="submit"] {
+            background-color: #28a745;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #218838;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-back, .btn-logout {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-back { background: #6c757d; }
+        .btn-back:hover { background: #545b62; }
+
+        .btn-logout { background: #e74c3c; }
+        .btn-logout:hover { background: #c0392b; }
+
+        .role-message {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e2f0d9;
+            border-left: 5px solid #28a745;
+            border-radius: 5px;
+            color: #155724;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .form-container { padding: 20px; }
+            button[type="submit"], .btn-back, .btn-logout { width: 100%; text-align: center; }
+        }
+    </style>
+    <script>
+        function calculateTotal() {
+            const quantity = document.getElementById('quantity').value;
+            const unitPrice = document.getElementById('unitPrice').value;
+            if (quantity && unitPrice) {
+                document.getElementById('totalAmount').value = (quantity * unitPrice).toFixed(2);
+            }
+        }
+    </script>
+</head>
+<body>
+<div class="form-container">
+    <!-- Title: Add or Edit -->
+    <h2 th:text="${order.id} != null ? 'Edit Order' : 'Add New Order'"></h2>
+
+    <form th:action="@{/orders/save}" th:object="${order}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <div>
+            <label for="orderNumber">Order Number</label>
+            <input type="text" id="orderNumber" th:field="*{orderNumber}" placeholder="Order number will be auto-generated" readonly style="background-color: #f8f9fa;">
+        </div>
+
+        <div>
+            <label for="customerName">Customer Name</label>
+            <input type="text" id="customerName" th:field="*{customerName}" placeholder="Enter customer name" required>
+        </div>
+
+        <div>
+            <label for="product">Product</label>
+            <input type="text" id="product" th:field="*{product}" placeholder="Enter product name" required>
+        </div>
+
+        <div>
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" th:field="*{quantity}" min="1" placeholder="Enter quantity" required onchange="calculateTotal()">
+        </div>
+
+        <div>
+            <label for="unitPrice">Unit Price</label>
+            <input type="number" id="unitPrice" th:field="*{unitPrice}" step="0.01" min="0.01" placeholder="Enter unit price" required onchange="calculateTotal()">
+        </div>
+
+        <div>
+            <label for="totalAmount">Total Amount</label>
+            <input type="number" id="totalAmount" th:field="*{totalAmount}" step="0.01" readonly style="background-color: #f8f9fa;">
+        </div>
+
+        <div>
+            <label for="customerEmail">Customer Email</label>
+            <input type="email" id="customerEmail" th:field="*{customerEmail}" placeholder="Enter customer email">
+        </div>
+
+        <div>
+            <label for="customerPhone">Customer Phone</label>
+            <input type="text" id="customerPhone" th:field="*{customerPhone}" placeholder="Enter customer phone">
+        </div>
+
+        <div>
+            <label for="customerAddress">Customer Address</label>
+            <textarea id="customerAddress" th:field="*{customerAddress}" placeholder="Enter customer address" rows="3"></textarea>
+        </div>
+
+        <div>
+            <label for="shippingAddress">Shipping Address</label>
+            <textarea id="shippingAddress" th:field="*{shippingAddress}" placeholder="Enter shipping address" rows="3"></textarea>
+        </div>
+
+        <div>
+            <label for="status">Status</label>
+            <select id="status" th:field="*{status}">
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="expectedDeliveryDate">Expected Delivery Date</label>
+            <input type="date" id="expectedDeliveryDate" th:field="*{expectedDeliveryDate}">
+        </div>
+
+        <div>
+            <label for="notes">Notes</label>
+            <textarea id="notes" th:field="*{notes}" placeholder="Enter any additional notes" rows="3"></textarea>
+        </div>
+
+        <button type="submit">Save Order</button>
+    </form>
+
+    <!-- Role-based message -->
+    <div class="role-message">
+        Order will be automatically assigned to you as the order creator.
+    </div>
+
+    <!-- Footer buttons -->
+    <div class="button-group">
+        <a th:href="@{/orders}" class="btn-back">Order List</a>
+        <a th:href="@{/dashboard}" class="btn-back">Dashboard</a>
+        <a th:href="@{/logout}" class="btn-logout">Logout</a>
+    </div>
+</div>
+</body>
+</html>
