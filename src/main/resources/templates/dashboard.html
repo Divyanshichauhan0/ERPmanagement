@@ -305,7 +305,7 @@
         </div>
 
         <!-- HR Module (Manager Only) -->
-        <div class="module-card hr">
+        <div th:if="${user.role == 'manager'}"class="module-card hr">
             <div class="module-icon">🏢</div>
             <div class="module-title">Human Resources</div>
             <div class="module-description">Advanced HR functions and employee analytics</div>
@@ -314,7 +314,7 @@
         </div>
 
         <!-- Payroll Module (Manager Only) -->
-        <div class="module-card payroll">
+        <div th:if="${user.role == 'manager'}" class="module-card payroll">
             <div class="module-icon">💳</div>
             <div class="module-title">Payroll Management</div>
             <div class="module-description">Handle salary processing and payroll reports</div>
